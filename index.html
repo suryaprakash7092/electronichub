@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport">
+    <title>ELECTRO-SPEC | Industrial Electronics Marketplace</title>
+    
+    <!-- Tailwind CSS with custom theme config -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#99460a",
+                "on-secondary-container": "#67625e",
+                "on-tertiary": "#ffffff",
+                "outline": "#887368",
+                "secondary-fixed-dim": "#cdc5c0",
+                "error-container": "#ffdad6",
+                "surface-container-low": "#fcf2ea",
+                "outline-variant": "#dbc1b5",
+                "background": "#fff8f3",
+                "on-primary-fixed": "#331200",
+                "tertiary-fixed-dim": "#cac6c1",
+                "primary": "#964407",
+                "on-surface-variant": "#554339",
+                "on-surface": "#1f1b16",
+                "on-background": "#1f1b16",
+                "on-error": "#ffffff",
+                "secondary": "#635d5a",
+                "on-secondary": "#ffffff",
+                "on-secondary-fixed": "#1e1b18",
+                "on-tertiary-fixed": "#1d1b19",
+                "inverse-surface": "#34302a",
+                "on-primary-container": "#fffbff",
+                "surface-bright": "#fff8f3",
+                "surface-container-highest": "#eae1d9",
+                "on-error-container": "#93000a",
+                "secondary-fixed": "#e9e1dc",
+                "error": "#ba1a1a",
+                "surface-dim": "#e1d8d0",
+                "surface-variant": "#eae1d9",
+                "surface-container-high": "#f0e7de",
+                "primary-fixed": "#ffdbca",
+                "tertiary": "#5e5c58",
+                "on-primary-fixed-variant": "#773300",
+                "inverse-on-surface": "#f9efe7",
+                "tertiary-container": "#777470",
+                "surface-container": "#f6ece4",
+                "inverse-primary": "#ffb68e",
+                "surface-container-lowest": "#ffffff",
+                "secondary-container": "#e6ded9",
+                "primary-fixed-dim": "#ffb68e",
+                "on-primary": "#ffffff",
+                "on-tertiary-fixed-variant": "#484643",
+                "surface": "#fff8f3",
+                "on-secondary-fixed-variant": "#4b4642",
+                "tertiary-fixed": "#e6e2dd",
+                "on-tertiary-container": "#fffbff",
+                "primary-container": "#b65c21"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "spacing": {
+                "unit": "4px",
+                "margin-mobile": "20px",
+                "margin-desktop": "64px",
+                "stack-sm": "8px",
+                "stack-lg": "32px",
+                "stack-md": "16px",
+                "gutter": "16px"
+            },
+            "fontFamily": {
+                "headline-lg-mobile": ["Newsreader", "serif"],
+                "label-caps": ["Geist", "monospace"],
+                "body-md": ["Manrope", "sans-serif"],
+                "display": ["Newsreader", "serif"],
+                "headline-lg": ["Newsreader", "serif"],
+                "body-lg": ["Manrope", "sans-serif"],
+                "headline-md": ["Manrope", "sans-serif"],
+                "mono-data": ["Geist", "monospace"]
+            },
+            "fontSize": {
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "500"}],
+                "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "600"}],
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "display": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "500"}],
+                "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "headline-md": ["20px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "mono-data": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+    
+    <!-- Custom stylesheet -->
+    <link href="css/styles.css" rel="stylesheet">
+</head>
+<body class="font-body-md text-body-md selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen relative pb-24">
+
+<!-- Top Header Navigation -->
+<header class="w-full top-0 sticky z-40 bg-background border-b border-outline-variant flex items-center justify-between px-margin-mobile h-16 shadow-sm">
+    <div class="flex items-center gap-3">
+        <button class="hover:bg-surface-container-high transition-colors active:scale-95 duration-150 p-2 rounded-full text-primary" onclick="app.navigateTo('shop')">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+        <h1 class="font-headline-md text-headline-md font-bold tracking-tight text-primary cursor-pointer" onclick="app.navigateTo('home')">ELECTRO-SPEC</h1>
+    </div>
+
+    <!-- Right Header Actions -->
+    <div class="flex items-center gap-2">
+        <button onclick="app.navigateTo('adminDashboard')" class="p-2 text-on-surface-variant hover:text-primary relative flex items-center gap-1 font-label-caps text-[11px] border border-outline-variant px-2 py-1 bg-surface-container-high hover:bg-primary hover:text-white transition-colors">
+            <span class="material-symbols-outlined text-[18px]">inventory_2</span>
+            <span class="hidden sm:inline">ADMIN</span>
+        </button>
+
+        <button id="openCompareBtn" class="p-2 text-on-surface-variant hover:text-primary relative flex items-center gap-1 font-label-caps text-[11px] border border-outline-variant px-2 py-1 bg-white">
+            <span class="material-symbols-outlined text-[18px]">compare_arrows</span>
+            <span class="hidden sm:inline">COMPARE</span>
+            <span id="compareBadgeCount" class="bg-primary text-white text-[10px] font-bold px-1.5 py-0.2 rounded-full hidden">0</span>
+        </button>
+
+        <button class="toggle-cart-btn p-2 text-primary hover:bg-surface-container-high transition-colors active:scale-95 duration-150 rounded-full relative">
+            <span class="material-symbols-outlined">shopping_bag</span>
+            <span class="cart-badge-count absolute top-1 right-1 w-4 h-4 bg-primary text-white font-mono-data text-[10px] rounded-full flex items-center justify-center font-bold hidden">0</span>
+        </button>
+    </div>
+</header>
+
+<!-- Main App Container -->
+<main class="max-w-4xl mx-auto px-margin-mobile pt-stack-md">
+
+    <!-- ================= HOME VIEW ================= -->
+    <section id="homeView" class="view-section">
+        <!-- Hero Banner: New Arduino Arrivals -->
+        <div class="relative overflow-hidden aspect-[16/10] sm:aspect-[21/9] bg-white border border-outline-variant flex flex-col justify-end p-stack-md group mb-stack-lg technical-card-shadow cursor-pointer" onclick="app.navigateTo('shop')">
+            <div class="absolute inset-0 z-0 transition-transform duration-700 group-hover:scale-105 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAFfQVUOAo2NJvA5JBarwkN1buyXGgiN86hTtWIzlI-jlHUZFx4yhWfdX0ETw83qAxPEnol1ASsx1H1YUHYim6A-Rouq-U6h61tKG6eJvTMVDs5CMYNipzaaBtVqLK1zp1coslWJ9VmIike0R_8uycicj9LQsw5BMS59h4Kp3Q9lGbIGP7A6DruohiODFSvw9tj34bD1Koitw1TqKC1VDVzUv0eBKzXpQxbpjXKXN3kQUJmNWVDyPFXJCGEeu9r3wft3jEhoR0acox8');">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent z-10"></div>
+            <div class="relative z-20">
+                <span class="font-label-caps text-label-caps text-white bg-primary px-2 py-1 mb-2 inline-block">JUST ARRIVED</span>
+                <h2 class="font-headline-lg-mobile text-headline-lg-mobile sm:text-display text-white mb-2 font-bold">New Arduino Arrivals</h2>
+                <button class="bg-white text-on-surface font-label-caps text-label-caps px-4 py-2 flex items-center gap-2 hover:bg-primary hover:text-white transition-colors active:scale-95">
+                    DISCOVER RANGE
+                    <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Horizontal Category Scroll -->
+        <div class="mb-stack-lg">
+            <div class="flex justify-between items-end mb-stack-sm">
+                <h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Components by Category</h3>
+            </div>
+            <div class="flex overflow-x-auto hide-scrollbar gap-stack-md py-1">
+                <div onclick="app.filterCategory('BOARDS'); app.navigateTo('shop');" class="flex-shrink-0 flex flex-col items-center gap-2 group cursor-pointer">
+                    <div class="w-16 h-16 bg-white border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors technical-card-shadow">
+                        <span class="material-symbols-outlined text-primary text-2xl">memory</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-on-surface">BOARDS</span>
+                </div>
+                <div onclick="app.filterCategory('SENSORS'); app.navigateTo('shop');" class="flex-shrink-0 flex flex-col items-center gap-2 group cursor-pointer">
+                    <div class="w-16 h-16 bg-white border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors technical-card-shadow">
+                        <span class="material-symbols-outlined text-primary text-2xl">sensors</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-on-surface">SENSORS</span>
+                </div>
+                <div onclick="app.filterCategory('DISPLAYS'); app.navigateTo('shop');" class="flex-shrink-0 flex flex-col items-center gap-2 group cursor-pointer">
+                    <div class="w-16 h-16 bg-white border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors technical-card-shadow">
+                        <span class="material-symbols-outlined text-primary text-2xl">monitor</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-on-surface">DISPLAYS</span>
+                </div>
+                <div onclick="app.filterCategory('MOTORS'); app.navigateTo('shop');" class="flex-shrink-0 flex flex-col items-center gap-2 group cursor-pointer">
+                    <div class="w-16 h-16 bg-white border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors technical-card-shadow">
+                        <span class="material-symbols-outlined text-primary text-2xl">settings_input_component</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-on-surface">MOTORS</span>
+                </div>
+                <div onclick="app.filterCategory('PASSIVES'); app.navigateTo('shop');" class="flex-shrink-0 flex flex-col items-center gap-2 group cursor-pointer">
+                    <div class="w-16 h-16 bg-white border border-outline-variant flex items-center justify-center group-hover:border-primary transition-colors technical-card-shadow">
+                        <span class="material-symbols-outlined text-primary text-2xl">tune</span>
+                    </div>
+                    <span class="font-label-caps text-label-caps text-on-surface">PASSIVES</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Best Sellers Grid -->
+        <div class="mb-stack-lg">
+            <div class="flex justify-between items-baseline mb-stack-md border-b border-outline-variant pb-2">
+                <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Best Sellers</h3>
+                <button onclick="app.navigateTo('shop')" class="font-label-caps text-label-caps text-primary border-b border-primary">VIEW ALL</button>
+            </div>
+            <div id="homeBestSellers" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- Recently Viewed Section -->
+        <div class="bg-surface-container-low py-stack-md px-stack-md border-y border-outline-variant mb-stack-lg">
+            <div class="mb-stack-sm">
+                <h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-widest">Recently Viewed Components</h3>
+            </div>
+            <div id="homeRecentlyViewed" class="flex overflow-x-auto hide-scrollbar gap-stack-md py-1">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+
+        <!-- RFQ Banner -->
+        <div class="bg-white border border-outline p-stack-md flex justify-between items-center technical-card-shadow">
+            <div>
+                <span class="font-label-caps text-[11px] text-primary block">INDUSTRIAL PROCUREMENTS</span>
+                <h4 class="font-headline-md text-[16px] text-on-surface font-bold">Need Bulk Quantities or Custom PCB Kits?</h4>
+                <p class="font-body-md text-[13px] text-secondary">Submit your Bill of Materials (BOM) for enterprise pricing.</p>
+            </div>
+            <button id="openRfqBtn" class="px-4 py-2 bg-primary text-white font-label-caps text-label-caps whitespace-nowrap active:scale-95">REQUEST QUOTE</button>
+        </div>
+    </section>
+
+    <!-- ================= SHOP / CATALOG VIEW ================= -->
+    <section id="shopView" class="view-section hidden">
+        <!-- Page Title & Search -->
+        <div class="mb-stack-lg">
+            <span class="font-label-caps text-label-caps text-secondary block mb-unit">INDUSTRIAL CATALOG</span>
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold mb-stack-md">Electronic Components & Hardware</h2>
+            
+            <div class="relative">
+                <input type="text" class="global-search-input w-full h-12 bg-surface-container-lowest border border-outline px-10 rounded-DEFAULT focus:ring-1 focus:ring-primary focus:border-primary inset-field font-body-md" placeholder="Search by SKU, board name, processor, or specs...">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+            </div>
+        </div>
+
+        <!-- Category & Brand Filter Pills -->
+        <div class="space-y-stack-sm mb-stack-lg">
+            <div class="flex overflow-x-auto gap-stack-sm pb-1 custom-scrollbar">
+                <button onclick="app.filterCategory('ALL')" class="cat-pill px-4 py-1.5 bg-primary text-on-primary font-label-caps text-label-caps rounded-DEFAULT whitespace-nowrap" data-cat="ALL">ALL CATEGORIES</button>
+                <button onclick="app.filterCategory('BOARDS')" class="cat-pill px-4 py-1.5 border border-outline text-on-surface-variant font-label-caps text-label-caps rounded-DEFAULT whitespace-nowrap" data-cat="BOARDS">BOARDS</button>
+                <button onclick="app.filterCategory('SENSORS')" class="cat-pill px-4 py-1.5 border border-outline text-on-surface-variant font-label-caps text-label-caps rounded-DEFAULT whitespace-nowrap" data-cat="SENSORS">SENSORS</button>
+                <button onclick="app.filterCategory('DISPLAYS')" class="cat-pill px-4 py-1.5 border border-outline text-on-surface-variant font-label-caps text-label-caps rounded-DEFAULT whitespace-nowrap" data-cat="DISPLAYS">DISPLAYS</button>
+                <button onclick="app.filterCategory('PASSIVES')" class="cat-pill px-4 py-1.5 border border-outline text-on-surface-variant font-label-caps text-label-caps rounded-DEFAULT whitespace-nowrap" data-cat="PASSIVES">PASSIVES</button>
+            </div>
+
+            <!-- Sort dropdown -->
+            <div class="flex justify-between items-center pt-2 border-t border-outline-variant">
+                <span class="font-mono-data text-mono-data text-secondary">FILTERED HARDWARE LIST</span>
+                <select id="shopSortSelect" onchange="app.renderShopView()" class="bg-white border border-outline px-2 py-1 font-label-caps text-[11px] text-on-surface focus:ring-primary focus:border-primary">
+                    <option value="default">SORT BY: RELEVANCE</option>
+                    <option value="price-asc">PRICE: LOW TO HIGH</option>
+                    <option value="price-desc">PRICE: HIGH TO LOW</option>
+                    <option value="rating">HIGHEST RATED</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Product List Grid -->
+        <div id="shopProductList" class="space-y-stack-md mb-stack-lg">
+            <!-- Populated dynamically -->
+        </div>
+    </section>
+
+    <!-- ================= PRODUCT DETAIL VIEW ================= -->
+    <section id="productDetailView" class="view-section hidden">
+        <div id="productDetailContainer">
+            <!-- Populated dynamically -->
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS & SCHEMATICS VIEW ================= -->
+    <section id="projectsView" class="view-section hidden">
+        <div class="mb-stack-lg">
+            <span class="font-label-caps text-label-caps text-secondary block mb-unit">ENGINEERING REFERENCE</span>
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Hardware Projects & Schematics</h2>
+            <p class="font-body-md text-secondary mt-1">Explore complete reference designs with verified Bill of Materials (BOM) and instant cart assembly.</p>
+        </div>
+
+        <div id="projectsContainer">
+            <!-- Populated dynamically -->
+        </div>
+    </section>
+
+    <!-- ================= ACCOUNT & SAVED DESIGNS VIEW ================= -->
+    <section id="accountView" class="view-section hidden">
+        <div class="mb-stack-lg">
+            <span class="font-label-caps text-label-caps text-secondary block mb-unit">ENTERPRISE PORTAL</span>
+            <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Lab Account & Procurement</h2>
+        </div>
+
+        <div id="accountContainer">
+            <!-- Populated dynamically -->
+        </div>
+    </section>
+
+    <!-- ================= ADMIN INVENTORY DASHBOARD VIEW ================= -->
+    <section id="adminDashboardView" class="view-section hidden">
+        <!-- Action Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-stack-md mb-stack-lg">
+            <div>
+                <span class="font-label-caps text-label-caps text-primary block mb-unit">ADMINISTRATION PORTAL</span>
+                <h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-surface font-bold">Inventory Management</h2>
+                <p class="font-body-md text-on-surface-variant">Global component database and real-time stock monitoring.</p>
+            </div>
+            <div class="flex flex-wrap gap-stack-sm items-center">
+                <button onclick="app.openAddProductForm()" class="bg-primary text-on-primary px-4 py-2 font-label-caps text-label-caps flex items-center gap-2 hover:brightness-110 active:scale-95 transition-all shadow-sm">
+                    <span class="material-symbols-outlined text-base">add</span>
+                    ADD NEW PRODUCT
+                </button>
+            </div>
+        </div>
+
+        <!-- Bento Stats Overview -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-gutter mb-stack-lg">
+            <div class="bg-surface-container-lowest p-stack-md border border-outline-variant rounded-DEFAULT shadow-sm border-t-4 border-t-primary">
+                <p class="font-label-caps text-[10px] text-on-surface-variant">TOTAL COMPONENTS</p>
+                <div class="flex items-baseline justify-between mt-2">
+                    <h3 id="adminStatTotal" class="font-display text-headline-lg text-on-surface font-bold">12,402</h3>
+                    <span class="text-[10px] font-mono-data bg-surface-container-high px-1.5 py-0.5 text-primary">Catalog</span>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest p-stack-md border border-outline-variant rounded-DEFAULT shadow-sm border-t-4 border-t-amber-600">
+                <p class="font-label-caps text-[10px] text-on-surface-variant">LOW STOCK ALERTS</p>
+                <div class="flex items-baseline justify-between mt-2">
+                    <h3 id="adminStatLowStock" class="font-display text-headline-lg text-amber-600 font-bold">18</h3>
+                    <span class="text-[10px] font-mono-data bg-amber-100 px-1.5 py-0.5 text-amber-800">Critical</span>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest p-stack-md border border-outline-variant rounded-DEFAULT shadow-sm border-t-4 border-t-error">
+                <p class="font-label-caps text-[10px] text-on-surface-variant">OUT OF STOCK</p>
+                <div class="flex items-baseline justify-between mt-2">
+                    <h3 id="adminStatOutOfStock" class="font-display text-headline-lg text-error font-bold">04</h3>
+                    <span class="text-[10px] font-mono-data bg-error-container px-1.5 py-0.5 text-on-error-container">Re-order</span>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest p-stack-md border border-outline-variant rounded-DEFAULT shadow-sm border-t-4 border-t-secondary">
+                <p class="font-label-caps text-[10px] text-on-surface-variant">INVENTORY VALUE</p>
+                <div class="flex items-baseline justify-between mt-2">
+                    <h3 id="adminStatValue" class="font-display text-headline-lg text-primary font-bold">₹4.2M</h3>
+                    <span class="text-[10px] font-mono-data bg-surface-container-high px-1.5 py-0.5 text-secondary">INR</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Inventory Data Table Card -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-DEFAULT overflow-hidden shadow-sm mb-stack-lg">
+            <div class="p-stack-sm bg-surface-container-low border-b border-outline-variant flex justify-between items-center">
+                <span class="font-label-caps text-label-caps text-on-surface-variant uppercase">COMPONENT REGISTRY</span>
+                <input id="adminTableSearch" type="text" oninput="app.filterAdminInventory()" placeholder="Filter inventory..." class="bg-white border border-outline px-2 py-1 font-mono-data text-[12px] w-48">
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse font-mono-data text-mono-data">
+                    <thead class="bg-surface-container-high border-b border-outline-variant text-[11px] text-on-surface-variant">
+                        <tr>
+                            <th class="p-3">IMAGE</th>
+                            <th class="p-3">NAME</th>
+                            <th class="p-3">SKU / MPN</th>
+                            <th class="p-3">CATEGORY</th>
+                            <th class="p-3">STOCK LEVEL</th>
+                            <th class="p-3">PRICE (EA)</th>
+                            <th class="p-3 text-right">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminInventoryTableBody" class="divide-y divide-outline-variant/30 text-[13px]">
+                        <!-- Dynamically populated -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ADMIN ADD / EDIT PRODUCT VIEW ================= -->
+    <section id="adminAddProductView" class="view-section hidden">
+        <!-- Sticky Sub-Header -->
+        <div class="flex justify-between items-center pb-3 mb-stack-md border-b border-outline-variant">
+            <div class="flex items-center gap-2">
+                <button onclick="app.navigateTo('adminDashboard')" class="font-label-caps text-label-caps text-primary flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">arrow_back</span> INVENTORY
+                </button>
+                <span class="text-secondary text-xs">/</span>
+                <span id="adminFormTitle" class="font-label-caps text-label-caps text-on-surface">ADD NEW PRODUCT</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="app.saveAdminProductDraft()" class="px-3 py-1.5 font-label-caps text-label-caps border border-outline text-on-surface hover:bg-surface-variant flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">save</span> SAVE DRAFT
+                </button>
+                <button onclick="app.publishAdminProduct()" class="px-4 py-1.5 font-label-caps text-label-caps bg-primary text-white hover:bg-primary-container flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">publish</span> PUBLISH PRODUCT
+                </button>
+            </div>
+        </div>
+
+        <h1 class="font-headline-lg text-headline-lg mb-stack-md italic font-semibold">Specifications Registry</h1>
+
+        <!-- Step Indicator -->
+        <div class="flex items-center gap-8 mb-stack-lg border-b border-outline-variant">
+            <button class="pb-3 px-1 font-label-caps text-label-caps step-active flex items-center gap-2">
+                <span class="w-5 h-5 flex items-center justify-center border border-primary rounded-full text-[10px]">01</span> IDENTITY
+            </button>
+            <button class="pb-3 px-1 font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+                <span class="w-5 h-5 flex items-center justify-center border border-outline rounded-full text-[10px]">02</span> TECHNICAL DATA
+            </button>
+            <button class="pb-3 px-1 font-label-caps text-label-caps text-on-surface-variant flex items-center gap-2">
+                <span class="w-5 h-5 flex items-center justify-center border border-outline rounded-full text-[10px]">03</span> LOGISTICS
+            </button>
+        </div>
+
+        <!-- Form Layout Grid -->
+        <div class="grid grid-cols-12 gap-gutter mb-stack-lg">
+            <!-- Left Column: Core Info & Technical Data -->
+            <div class="col-span-12 lg:col-span-8 space-y-stack-lg">
+                <!-- Core Info Card -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-stack-md shadow-sm">
+                    <div class="border-t-4 border-primary -mt-stack-md -mx-stack-md mb-stack-md"></div>
+                    <h2 class="font-label-caps text-label-caps text-primary mb-stack-md">CORE COMPONENT IDENTITY</h2>
+                    <input type="hidden" id="adminEditingProdId" value="">
+
+                    <div class="grid grid-cols-2 gap-stack-md">
+                        <div class="col-span-2 space-y-1">
+                            <label class="font-label-caps text-[10px] text-on-surface-variant">PRODUCT NAME</label>
+                            <input id="adminInputName" type="text" class="w-full bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary/20 px-3 py-2 font-body-md outline-none" placeholder="e.g. ESP32-WROOM-32D Development Board">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-label-caps text-[10px] text-on-surface-variant">SKU CODE</label>
+                            <input id="adminInputSku" type="text" class="w-full bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary/20 px-3 py-2 font-mono-data text-mono-data outline-none" placeholder="ES-PWR-001">
+                        </div>
+                        <div class="space-y-1">
+                            <label class="font-label-caps text-[10px] text-on-surface-variant">CATEGORY</label>
+                            <select id="adminInputCategory" class="w-full bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary/20 px-3 py-2 font-body-md outline-none">
+                                <option value="BOARDS">BOARDS (Development Boards)</option>
+                                <option value="SENSORS">SENSORS (Sensors & Actuators)</option>
+                                <option value="DISPLAYS">DISPLAYS (OLED & LCD Displays)</option>
+                                <option value="MOTORS">MOTORS (Motor Drivers & Steppers)</option>
+                                <option value="PASSIVES">PASSIVES (Resistors, Capacitors)</option>
+                                <option value="POWER">POWER (Power Modules & Transformers)</option>
+                                <option value="CONNECTORS">CONNECTORS (HDMI, USB, Headers)</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2 space-y-1">
+                            <label class="font-label-caps text-[10px] text-on-surface-variant">SHORT DESCRIPTION</label>
+                            <input id="adminInputShortDesc" type="text" class="w-full bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary/20 px-3 py-2 font-body-md outline-none" placeholder="e.g. Dual-core Tensilica LX6 240MHz, 802.11 b/g/n WiFi">
+                        </div>
+                        <div class="col-span-2 space-y-1">
+                            <label class="font-label-caps text-[10px] text-on-surface-variant">FULL DESCRIPTION</label>
+                            <textarea id="adminInputFullDesc" rows="3" class="w-full bg-surface border border-outline focus:border-primary focus:ring-1 focus:ring-primary/20 px-3 py-2 font-body-md outline-none" placeholder="Comprehensive technical details and features..."></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Technical Specs Grid Card -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-stack-md shadow-sm">
+                    <h2 class="font-label-caps text-label-caps text-primary mb-stack-md">TECHNICAL SPECIFICATIONS</h2>
+                    <div class="border border-outline-variant rounded overflow-hidden">
+                        <table class="w-full border-collapse">
+                            <thead>
+                                <tr class="bg-surface-container-low border-b border-outline-variant">
+                                    <th class="text-left font-label-caps text-[10px] p-2 w-1/3">PARAMETER</th>
+                                    <th class="text-left font-label-caps text-[10px] p-2">VALUE / RATING</th>
+                                    <th class="p-2 w-10"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="adminSpecsTableBody" class="divide-y divide-outline-variant/30 font-mono-data text-mono-data">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                        <div class="p-2 bg-surface">
+                            <button onclick="app.addAdminSpecRow()" class="flex items-center gap-2 font-label-caps text-[10px] text-primary hover:underline">
+                                <span class="material-symbols-outlined text-sm">add</span> ADD PARAMETER ROW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Media, Commercials & Status -->
+            <div class="col-span-12 lg:col-span-4 space-y-stack-lg">
+                <!-- Image Upload Zone Card -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-stack-md shadow-sm">
+                    <h2 class="font-label-caps text-label-caps text-primary mb-stack-md">PRODUCT MEDIA</h2>
+                    <div onclick="document.getElementById('adminImgFileInput').click()" class="aspect-square bg-surface border-2 border-dashed border-outline-variant flex flex-col items-center justify-center p-6 text-center cursor-pointer hover:bg-surface-container-low transition-colors group">
+                        <span class="material-symbols-outlined text-primary mb-2 text-4xl group-hover:scale-110 transition-transform">add_a_photo</span>
+                        <p class="font-label-caps text-[10px] text-on-surface-variant uppercase tracking-widest mb-1">Upload Component Image</p>
+                        <p class="text-[10px] text-outline">High resolution PNG or SVG preferred.</p>
+                        <input id="adminImgFileInput" type="file" accept="image/*" class="hidden" onchange="app.handleAdminImgUpload(event)">
+                    </div>
+
+                    <!-- Image Preview Container -->
+                    <div id="adminImgPreviewContainer" class="mt-stack-md grid grid-cols-4 gap-2">
+                        <!-- Thumbnails dynamically rendered -->
+                    </div>
+                </div>
+
+                <!-- Logistics & Pricing Card -->
+                <div class="bg-surface-container-lowest border border-outline-variant p-stack-md shadow-sm space-y-stack-md">
+                    <h2 class="font-label-caps text-label-caps text-primary mb-stack-md">COMMERCIALS & LOGISTICS</h2>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant">BASE PRICE (INR)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono-data text-outline">₹</span>
+                            <input id="adminInputPrice" type="number" class="w-full bg-surface border border-outline pl-7 pr-3 py-2 font-mono-data text-mono-data outline-none" placeholder="0.00">
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <label class="font-label-caps text-[10px] text-on-surface-variant">STOCK QUANTITY</label>
+                        <input id="adminInputStockCount" type="number" class="w-full bg-surface border border-outline px-3 py-2 font-mono-data text-mono-data outline-none" placeholder="Units in Warehouse">
+                    </div>
+                    <div class="flex items-center gap-2 pt-2">
+                        <input id="adminTrackStockCheck" type="checkbox" checked class="w-4 h-4 rounded text-primary focus:ring-primary border-outline">
+                        <label for="adminTrackStockCheck" class="font-body-md text-on-surface-variant text-xs">Notify when stock is below 10 units</label>
+                    </div>
+                </div>
+
+                <!-- Status Chip -->
+                <div class="p-3 bg-secondary-container rounded flex items-center justify-between border border-outline-variant">
+                    <span class="font-label-caps text-[10px] text-on-secondary-container">REGISTRY STATUS</span>
+                    <span id="adminStatusBadge" class="px-2 py-0.5 bg-on-secondary-container text-white text-[10px] font-label-caps rounded-full">DRAFT</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- ================= BOTTOM NAVIGATION BAR ================= -->
+<nav class="bottom-nav fixed bottom-0 left-0 w-full z-40 flex justify-around items-center bg-surface border-t border-outline-variant h-16 pb-safe">
+    <a href="#home" data-nav="home" class="flex flex-col items-center justify-center text-primary border-t-2 border-primary pt-2 h-full w-1/4">
+        <span class="material-symbols-outlined">home</span>
+        <span class="font-label-caps text-label-caps mt-1">Home</span>
+    </a>
+    <a href="#shop" data-nav="shop" class="flex flex-col items-center justify-center text-secondary pt-2 h-full w-1/4 hover:text-primary transition-all">
+        <span class="material-symbols-outlined">shopping_cart</span>
+        <span class="font-label-caps text-label-caps mt-1">Shop</span>
+    </a>
+    <a href="#projects" data-nav="projects" class="flex flex-col items-center justify-center text-secondary pt-2 h-full w-1/4 hover:text-primary transition-all">
+        <span class="material-symbols-outlined">architecture</span>
+        <span class="font-label-caps text-label-caps mt-1">Projects</span>
+    </a>
+    <a href="#account" data-nav="account" class="flex flex-col items-center justify-center text-secondary pt-2 h-full w-1/4 hover:text-primary transition-all">
+        <span class="material-symbols-outlined">person</span>
+        <span class="font-label-caps text-label-caps mt-1">Account</span>
+    </a>
+</nav>
+
+<!-- ================= CART SLIDE-OUT DRAWER ================= -->
+<div id="cartBackdrop" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity"></div>
+<div id="cartDrawer" class="fixed top-0 right-0 h-full w-full sm:w-96 bg-background z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-stack-md border-b border-outline-variant flex justify-between items-center bg-white">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-primary">shopping_bag</span>
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Industrial Cart</h3>
+        </div>
+        <button id="closeCartBtn" class="p-1 text-on-surface hover:text-primary">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+    </div>
+
+    <div id="cartItemsContainer" class="flex-grow p-stack-md overflow-y-auto space-y-stack-sm">
+        <!-- Cart Items Populated dynamically -->
+    </div>
+
+    <div class="p-stack-md border-t border-outline-variant bg-white space-y-2">
+        <div class="flex justify-between font-mono-data text-mono-data text-secondary">
+            <span>Subtotal</span>
+            <span id="cartSubtotal">₹0</span>
+        </div>
+        <div class="flex justify-between font-mono-data text-mono-data text-secondary">
+            <span>Estimated GST (18%)</span>
+            <span id="cartTax">₹0</span>
+        </div>
+        <div class="flex justify-between font-headline-md text-headline-md font-bold text-primary pt-2 border-t border-outline-variant">
+            <span>Total</span>
+            <span id="cartTotal">₹0</span>
+        </div>
+        <button id="checkoutBtn" class="w-full py-3 bg-primary text-white font-label-caps text-label-caps mt-2 hover:bg-primary-container active:scale-95 transition-all flex items-center justify-center gap-2">
+            PROCEED TO CHECKOUT <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+        </button>
+    </div>
+</div>
+
+<!-- ================= COMPONENT COMPARISON MODAL ================= -->
+<div id="compareModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-background border border-outline w-full max-w-4xl max-h-[90vh] flex flex-col technical-card-shadow overflow-hidden">
+        <div class="p-stack-md bg-white border-b border-outline-variant flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary">compare_arrows</span>
+                <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Component Comparison Matrix</h3>
+            </div>
+            <button id="closeCompareBtn" class="p-1 text-on-surface hover:text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div id="compareTableContainer" class="p-stack-md overflow-auto flex-grow bg-surface-bright">
+            <!-- Table dynamically populated -->
+        </div>
+    </div>
+</div>
+
+<!-- ================= DATASHEET MODAL ================= -->
+<div id="datasheetModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-outline w-full max-w-3xl max-h-[90vh] flex flex-col technical-card-shadow overflow-hidden">
+        <div class="p-stack-md bg-surface-container-high border-b border-outline-variant flex justify-between items-center">
+            <span class="font-label-caps text-label-caps text-primary">TECHNICAL DATASHEET VIEWER</span>
+            <button id="closeDatasheetBtn" class="p-1 text-on-surface hover:text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <div id="datasheetContent" class="p-stack-lg overflow-y-auto flex-grow font-body-md">
+            <!-- Datasheet content dynamically populated -->
+        </div>
+    </div>
+</div>
+
+<!-- ================= REQUEST FOR QUOTE (RFQ) MODAL ================= -->
+<div id="rfqModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-outline w-full max-w-lg p-stack-lg technical-card-shadow">
+        <div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-4">
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Request Bulk Quote (RFQ)</h3>
+            <button id="closeRfqBtn" class="text-on-surface hover:text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="rfqForm" class="space-y-4 font-body-md">
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">COMPANY / ORGANIZATION</label>
+                <input type="text" required class="w-full border border-outline p-2 font-mono-data text-mono-data" placeholder="e.g. Apex Robotics Pvt Ltd">
+            </div>
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">WORK EMAIL</label>
+                <input type="email" required class="w-full border border-outline p-2 font-mono-data text-mono-data" placeholder="procurement@apexrobotics.com">
+            </div>
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">REQUIRED COMPONENTS & QUANTITY</label>
+                <textarea required rows="4" class="w-full border border-outline p-2 font-mono-data text-mono-data" placeholder="Paste your Bill of Materials (BOM) or list items (e.g. 500x ESP32 DevKit V1, 1000x OLED Display)..."></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 bg-primary text-white font-label-caps text-label-caps">SUBMIT RFQ FOR EXPRESS QUOTE</button>
+        </form>
+    </div>
+</div>
+
+<!-- ================= CHECKOUT MODAL ================= -->
+<div id="checkoutModal" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white border border-outline w-full max-w-lg p-stack-lg technical-card-shadow max-h-[90vh] overflow-y-auto">
+        <div class="flex justify-between items-center border-b border-outline-variant pb-2 mb-4">
+            <h3 class="font-headline-md text-headline-md font-bold text-on-surface">Industrial Order Checkout</h3>
+            <button id="closeCheckoutBtn" class="text-on-surface hover:text-primary">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <form id="checkoutForm" class="space-y-4 font-body-md">
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">FULL NAME / RECIPIENT</label>
+                <input type="text" required class="w-full border border-outline p-2 font-mono-data text-mono-data" placeholder="Dr. Aris Thorne">
+            </div>
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">LAB / DISPATCH ADDRESS</label>
+                <textarea required rows="2" class="w-full border border-outline p-2 font-mono-data text-mono-data" placeholder="Facility 4B, Tech Park, Industrial Corridor, Bangalore"></textarea>
+            </div>
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">EXPRESS FREIGHT METHOD</label>
+                <select class="w-full border border-outline p-2 font-mono-data text-mono-data">
+                    <option>Industrial Air Freight (Next Business Day)</option>
+                    <option>Standard Surface Express (2-3 Days)</option>
+                </select>
+            </div>
+            <div>
+                <label class="font-label-caps text-label-caps text-secondary block mb-1">PAYMENT MODE</label>
+                <div class="space-y-2">
+                    <label class="flex items-center gap-2 p-2 border border-outline cursor-pointer">
+                        <input type="radio" name="paymode" checked class="text-primary focus:ring-primary">
+                        <span class="font-mono-data text-mono-data">Corporate Credit Card / NetBanking</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2 border border-outline cursor-pointer">
+                        <input type="radio" name="paymode" class="text-primary focus:ring-primary">
+                        <span class="font-mono-data text-mono-data">UPI / Instant Transfer</span>
+                    </label>
+                    <label class="flex items-center gap-2 p-2 border border-outline cursor-pointer">
+                        <input type="radio" name="paymode" class="text-primary focus:ring-primary">
+                        <span class="font-mono-data text-mono-data">Purchase Order (PO) 30-Day Credit</span>
+                    </label>
+                </div>
+            </div>
+            <button type="submit" class="w-full py-3 bg-primary text-white font-label-caps text-label-caps mt-4">CONFIRM & PLACE ORDER</button>
+        </form>
+    </div>
+</div>
+
+<!-- ================= TOAST NOTIFICATION CONTAINER ================= -->
+<div id="toastNotification" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-3 border-l-4 border-primary shadow-xl transition-all duration-300 transform translate-y-20 opacity-0 flex items-center gap-3 max-w-sm">
+    <span class="material-symbols-outlined text-primary text-xl">info</span>
+    <span id="toastMessage" class="font-body-md text-[13px]">Notification message</span>
+</div>
+
+<!-- Core JavaScript Scripts -->
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
